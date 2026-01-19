@@ -1,0 +1,16 @@
+spring:
+  sql:
+
+    init:
+      mode: always
+  liquibase:
+    change-log: classpath:db/db.changelog-master.xml
+  jpa:
+    show-sql: true
+
+logging:
+  level:
+    org:
+      jooq:
+        tools:
+          LoggerListener: DEBUG
