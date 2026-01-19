@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<configuration xmlns="http://www.jooq.org/xsd/jooq-codegen-3.19.0.xsd">
+    <jdbc>
+        <driver>org.postgresql.Driver</driver>
+        <url>${db.url}</url>
+        <user>${db.username}</user>
+        <password>${db.password}</password>
+    </jdbc>
+
+    <generator>
+        <database>
+            <name>org.jooq.meta.postgres.PostgresDatabase</name>
+            <includes>.*</includes>
+            <excludes>
+                schema_version
+                databasechangelog
+                databasechangeloglock
+            </excludes>
+            <inputSchema>public</inputSchema>
+        </database>
+
+        <generate>
+            <javaTimeTypes>true</javaTimeTypes>
+            <fluentSetters>true</fluentSetters>
+            <daos>true</daos>
+            <springAnnotations>true</springAnnotations>
+            <pojos>true</pojos>
+            <immutablePojos>false</immutablePojos>
+            <serializablePojos>true</serializablePojos>
+            <validationAnnotations>true</validationAnnotations>
+            <springDao>true</springDao>
+        </generate>
+
+        <target>
+            <packageName>org.example.format.jooq</packageName>
+            <directory>target/generated-sources/jooq</directory>
+        </target>
+    </generator>
+</configuration>
